@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>⚠ СИСТЕМА СКОМПРОМЕТИРОВАНА ⚠</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* лёгкий эффект "системного" интерфейса */
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1a, #000000);
+            font-family: 'Courier New', 'Fira Code', 'Source Code Pro', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            /* плавная анимация для изменения градиента */
+            animation: slowDrift 12s ease infinite alternate;
+        }
+
+        /* Медленно меняющийся фон (градиентная пульсация) */
+        @keyframes slowDrift {
+            0% {
+                background: radial-gradient(circle at 20% 30%, #050b12, #010101);
+            }
+            50% {
+                background: radial-gradient(circle at 85% 70%, #0a1422, #000000);
+            }
+            100% {
+                background: radial-gradient(circle at 40% 60%, #021024, #030003);
+            }
+        }
+
+        /* СЕТКА В СТИЛЕ "МАТРИЦА" поверх всего, но едва заметная */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* дополнительный слой с глитч-шумом (статический) */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, 
+                rgba(0, 0, 0, 0) 0px,
+                rgba(255, 0, 0, 0.02) 2px,
+                rgba(0, 0, 0, 0) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Основной контейнер для текста по центру (вертикаль/горизонталь) */
+        .warning-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1300px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ГЛАВНЫЙ ТЕКСТ — неоновый, пульсирующая тень, жирный */
+        .glitch-text {
+            font-size: clamp(2.2rem, 10vw, 5.2rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #ff0a4f;
+            background: none;
+            text-shadow: 
+                0 0 5px #ff004c,
+                0 0 12px #ff004c,
+                0 0 20px #ff004c,
+                0 0 35px #ff0000,
+                0 0 45px #ff004c;
+            animation: flickerPulse 1.8s infinite alternate, subtleGlitch 3s infinite;
+            white-space: normal;
+            word-break: break-word;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            line-height: 1.2;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        /* Пульсация тени + яркости */
+        @keyframes flickerPulse {
+            0% {
+                text-shadow: 0 0 2px #ff0a4f, 0 0 8px #ff0a4f, 0 0 18px #f00, 0 0 30px #ff2a6d;
+                opacity: 0.98;
+            }
+            100% {
+                text-shadow: 0 0 6px #ff4d7a, 0 0 18px #ff1e5e, 0 0 28px #ff0a4f, 0 0 55px #ff0066;
+                opacity: 1;
+            }
+        }
+
+        /* Дополнительный мини-глитч для текста (дрожание) */
+        @keyframes subtleGlitch {
+            0% {
+                transform: translate(0);
+            }
+            2% {
+                transform: translate(-1.2px, 0.6px);
+            }
+            4% {
+                transform: translate(0.8px, -0.4px);
+            }
+            6% {
+                transform: translate(0);
+            }
+            95% {
+                transform: translate(0);
+            }
+            97% {
+                transform: translate(0.5px, -0.3px);
+            }
+            99% {
+                transform: translate(-0.4px, 0.5px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        /* ОПЦИОНАЛЬНО: альтернативная мода при наведении (хоррор) */
+        .glitch-text:hover {
+            animation: flickerPulse 0.4s infinite, brutalGlitch 0.15s infinite;
+        }
+
+        @keyframes brutalGlitch {
+            0% { text-shadow: 5px 0 red, -3px 0 cyan; transform: skew(0.5deg);}
+            50% { text-shadow: -4px 0 lime, 3px 0 magenta; transform: skew(-0.8deg);}
+            100% { text-shadow: 2px 0 yellow, -2px 0 blue; transform: skew(0.3deg);}
+        }
+
+        /* Футер (маленький шрифт, нейтральная атмосфера, но клик не делает ничего) */
+        .footer {
+            position: fixed;
+            bottom: 18px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            font-family: 'Courier New', monospace;
+            color: #6a5a6e;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            padding: 8px 12px;
+            width: fit-content;
+            margin: 0 auto;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            z-index: 20;
+            pointer-events: auto;
+            border: 0.5px solid rgba(255, 0, 100, 0.3);
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .footer span {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        /* мигающие "ошибки" — квадратики/полоски по углам */
+        .corrupt-corner {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.7;
+        }
+
+        /* каждый угол имеет свой набор псевдоэлементов для мигающих блоков */
+        .corner-tl {
+            top: 12px;
+            left: 12px;
+            border-top: 3px solid #ff004c;
+            border-left: 3px solid #ff004c;
+            box-shadow: 0 0 8px #ff004c;
+            animation: blinkCorner 2.2s infinite step-start;
+        }
+
+        .corner-tr {
+            top: 12px;
+            right: 12px;
+            border-top: 3px solid #0aff44;
+            border-right: 3px solid #0aff44;
+            box-shadow: 0 0 6px #0aff44;
+            animation: blinkCornerGreen 1.7s infinite;
+        }
+
+        .corner-bl {
+            bottom: 12px;
+            left: 12px;
+            border-bottom: 3px solid #ff00aa;
+            border-left: 3px solid #ff00aa;
+            box-shadow: 0 0 6px #ff00aa;
+            animation: blinkCorner 2.5s infinite alternate;
+        }
+
+        .corner-br {
+            bottom: 12px;
+            right: 12px;
+            border-bottom: 3px solid #ffb347;
+            border-right: 3px solid #ffb347;
+            box-shadow: 0 0 10px #ff6600;
+            animation: blinkCornerOrange 1.4s infinite;
+        }
+
+        /* дополнительные "битые пиксели" - рандомные квадраты */
+        .glitch-pixel {
+            position: fixed;
+            background: #ff0066;
+            width: 4px;
+            height: 4px;
+            opacity: 0;
+            z-index: 45;
+            pointer-events: none;
+            animation: randomPixelFlicker 4s infinite;
+        }
+
+        /* несколько псевдо-багов, которые всплывают в разных местах */
+        @keyframes blinkCorner {
+            0%, 100% { opacity: 0.25; border-color: #ff004c; }
+            50% { opacity: 1; border-color: #ff88bb; border-width: 4px; }
+        }
+        @keyframes blinkCornerGreen {
+            0%, 100% { opacity: 0.3; border-color: #28ff28; }
+            50% { opacity: 1; border-color: #b3ff66; border-width: 4px; }
+        }
+        @keyframes blinkCornerOrange {
+            0%, 100% { opacity: 0.2; border-color: #ff884d; }
+            50% { opacity: 1; border-color: #ffc107; border-width: 4px; }
+        }
+
+        @keyframes randomPixelFlicker {
+            0% { opacity: 0; transform: scale(0.8);}
+            10% { opacity: 0.9; background: #ff0a4f; box-shadow: 0 0 4px red;}
+            20% { opacity: 0; transform: scale(1.2);}
+            80% { opacity: 0; }
+            95% { opacity: 0.7; background: #00ff99; width: 5px; height: 5px;}
+            100% { opacity: 0; transform: scale(0.5);}
+        }
+
+        /* медиа-запрос для телефонов: чуть меньше отступы, но текст всё так же по центру */
+        @media (max-width: 700px) {
+            .warning-container {
+                padding: 1rem;
+            }
+            .glitch-text {
+                letter-spacing: 0.02em;
+            }
+            .footer {
+                font-size: 0.6rem;
+                bottom: 12px;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+            .corrupt-corner {
+                width: 45px;
+                height: 45px;
+            }
+            .corner-tl, .corner-tr, .corner-bl, .corner-br {
+                border-width: 2px;
+            }
+        }
+
+        /* для защиты от выделения текста, но не мешает */
+        .no-click-effect {
+            cursor: default;
+        }
+
+        /* эффект ряби (дополнительно баги по углам) */
+        .static-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-radial-gradient(circle at 20% 30%, rgba(255, 0, 60, 0.02) 0px, transparent 2px);
+            pointer-events: none;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Едва заметный статический слой для атмосферы -->
+    <div class="static-noise"></div>
+
+    <!-- Квадратики "ошибок" по углам + деградация -->
+    <div class="corrupt-corner corner-tl"></div>
+    <div class="corrupt-corner corner-tr"></div>
+    <div class="corrupt-corner corner-bl"></div>
+    <div class="corrupt-corner corner-br"></div>
+
+    <!-- Дополнительные плавающие "битые пиксели" для хоррор-эффекта (динамически создаём через JS) -->
+    <div id="glitchZones"></div>
+
+    <!-- Основной контент -->
+    <div class="warning-container">
+        <div class="glitch-text" data-text="ВАС ВЗЛОМАЛИ, НОЖА У ВАС НЕТ И ВООБЩЕ ВЫ НОЧУЕТЕ НА УЛИЦЕ">
+            ВАС ВЗЛОМАЛИ, НОЖА У ВАС НЕТ И ВООБЩЕ ВЫ НОЧУЕТЕ НА УЛИЦЕ
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>⚡ [СИСТЕМА ПОВРЕЖДЕНА] ⚡ НАЖМИ ЛЮБУЮ КЛАВИШУ, ЧТОБЫ ПОДТВЕРДИТЬ ОСОЗНАНИЕ... ⚡</span>
+    </div>
+
+    <script>
+        // Дополнительные мигающие баг-квадратики, распределенные по экрану динамически,
+        // чтобы усилить эффект "деградации" (без ущерба для производительности)
+        (function generateGlitchPixels() {
+            const container = document.getElementById('glitchZones');
+            if (!container) return;
+            // создадим около 20 маленьких мигающих частиц, которые живут в разных позициях
+            const pixelsCount = 26;
+            for (let i = 0; i < pixelsCount; i++) {
+                const pixel = document.createElement('div');
+                pixel.classList.add('glitch-pixel');
+                // случайные позиции (ограничены почти всей областью, но не перекрывают главный текст полностью)
+                const leftPos = Math.random() * 92 + 2; // %
+                const topPos = Math.random() * 92 + 2;
+                pixel.style.left = leftPos + '%';
+                pixel.style.top = topPos + '%';
+                // разная задержка для анимации
+                const duration = Math.random() * 3 + 2; // от 2 до 5 сек
+                const delay = Math.random() * 6;
+                pixel.style.animation = `randomPixelFlicker ${duration}s infinite`;
+                pixel.style.animationDelay = `${delay}s`;
+                // случайные цвета из палитры киберпанк/хоррор
+                const colors = ['#ff0a4f', '#ff1a99', '#ccff00', '#ff6600', '#aa00ff', '#00ffcc'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                pixel.style.backgroundColor = randomColor;
+                // модифицируем размер, иногда чуть больше
+                const size = Math.floor(Math.random() * 6) + 2; // 2px - 7px
+                pixel.style.width = size + 'px';
+                pixel.style.height = size + 'px';
+                pixel.style.opacity = '0';
+                container.appendChild(pixel);
+            }
+        })();
+
+        // эмуляция "периодических сбоев" - создаём новые глитчи каждые 11 секунд
+        function addRandomFloatingGlitch() {
+            const glitchContainer = document.getElementById('glitchZones');
+            if (!glitchContainer) return;
+            const extraGlitch = document.createElement('div');
+            extraGlitch.classList.add('glitch-pixel');
+            // позиция в области углов или случайных мест
+            const isEdge = Math.random() > 0.6;
+            let leftPos, topPos;
+            if (isEdge) {
+                // тенденция к углам или краям
+                if (Math.random() > 0.5) {
+                    leftPos = Math.random() * 15;
+                } else {
+                    leftPos = 80 + Math.random() * 19;
+                }
+                topPos = Math.random() * 90 + 5;
+                if (Math.random() > 0.7) {
+                    topPos = Math.random() * 20;
+                } else if (Math.random() > 0.8) {
+                    topPos = 75 + Math.random() * 20;
+                }
+            } else {
+                leftPos = Math.random() * 96;
+                topPos = Math.random() * 94;
+            }
+            extraGlitch.style.left = leftPos + '%';
+            extraGlitch.style.top = topPos + '%';
+            const flashDuration = Math.random() * 1.2 + 0.6;
+            extraGlitch.style.animation = `randomPixelFlicker ${flashDuration}s 1 forwards`;
+            const colorsList = ['#ff0040', '#b300ff', '#00ffaa', '#ffaa33', '#ff0066', '#ff3333'];
+            extraGlitch.style.backgroundColor = colorsList[Math.floor(Math.random() * colorsList.length)];
+            extraGlitch.style.width = (Math.random() * 8 + 2) + 'px';
+            extraGlitch.style.height = (Math.random() * 8 + 2) + 'px';
+            glitchContainer.appendChild(extraGlitch);
+            // удалить после анимации через секунду с небольшим запасом
+            setTimeout(() => {
+                if (extraGlitch && extraGlitch.remove) extraGlitch.remove();
+            }, 1800);
+        }
+
+        // дополнительный глитч эффект на угловых рамках — меняем их размер/интенсивность
+        let cornerInterval = setInterval(() => {
+            const corners = document.querySelectorAll('.corrupt-corner');
+            corners.forEach(corner => {
+                // временно увеличиваем баг (моргание)
+                if (Math.random() > 0.7) {
+                    corner.style.transform = 'scale(1.1)';
+                    corner.style.transition = '0.05s linear';
+                    setTimeout(() => {
+                        if (corner) corner.style.transform = '';
+                    }, 100);
+                }
+                // случайное изменение цвета обводки
+                if (Math.random() > 0.85) {
+                    if (corner.classList.contains('corner-tl')) corner.style.borderColor = '#ff66aa';
+                    if (corner.classList.contains('corner-tr')) corner.style.borderColor = '#99ff33';
+                    if (corner.classList.contains('corner-bl')) corner.style.borderColor = '#ff44cc';
+                    if (corner.classList.contains('corner-br')) corner.style.borderColor = '#ff884d';
+                    setTimeout(() => {
+                        if (corner) corner.style.borderColor = '';
+                    }, 200);
+                }
+            });
+        }, 3000);
+
+        // каждые 8 секунд появляется дополнительный "фантомный" символ/мигание на тексте (без слома вёрстки)
+        function addTextGlitchMoment() {
+            const textElement = document.querySelector('.glitch-text');
+            if (!textElement) return;
+            textElement.style.animation = 'none';
+            textElement.offsetHeight; // reflow
+            textElement.style.animation = 'flickerPulse 1.8s infinite alternate, subtleGlitch 3s infinite';
+            // мелкая дрожащая тень
+            const originalShadow = textElement.style.textShadow;
+            textElement.style.textShadow = '6px 0 red, -3px 0 cyan';
+            setTimeout(() => {
+                if (textElement) {
+                    textElement.style.textShadow = '';
+                    textElement.style.animation = 'flickerPulse 1.8s infinite alternate, subtleGlitch 3s infinite';
+                }
+            }, 90);
+            // дополнительно сдвиг текста на короткое мгновение
+            textElement.style.transform = 'skew(3deg)';
+            setTimeout(() => {
+                if (textElement) textElement.style.transform = '';
+            }, 70);
+        }
+
+        // вызываем глитч текста время от времени для пущего хоррора
+        let textGlitchInterval = setInterval(() => {
+            if (Math.random() > 0.55) addTextGlitchMoment();
+        }, 4700);
+
+        // добавление "парящих" багов рандомно  (обычные квадратики)
+        let floatingGlitchInterval = setInterval(() => {
+            addRandomFloatingGlitch();
+            if (Math.random() > 0.7) {
+                setTimeout(() => addRandomFloatingGlitch(), 300);
+            }
+        }, 5500);
+
+        // Нажатие любой клавиши НИЧЕГО не должно делать - просто добавляем консольную атмосферу без выполнения действия
+        // но пользователь может нажимать, и не будет никакого редиректа или скрипта - только визуальный фидбек на футер (мелкий эффект для антуража)
+        window.addEventListener('keydown', function(event) {
+            // Полное отсутствие действий, которые могут изменить страницу, но добавляем мимолетный глитч на футере,
+            // чтобы показать "осознание", но это не меняет функционал (строго по ТЗ: нажатие не должно ничего делать,
+            // но по желанию дизайна просто моргание футера - не нарушает условие, так как нет активных действий, только декорация)
+            const footerSpan = document.querySelector('.footer span');
+            if (footerSpan) {
+                footerSpan.style.textShadow = '0 0 4px red';
+                footerSpan.style.transition = '0.07s';
+                setTimeout(() => {
+                    if (footerSpan) footerSpan.style.textShadow = '';
+                }, 120);
+            }
+            // абсолютно никакого редиректа, алерта, смены контента
+            // также блокируем стандартное поведение, но аккуратно: для клавиш с навигацией, не мешаем пользователю
+            if (event.key === 'F5' || event.key === 'F12' || (event.ctrlKey && event.key === 'r')) {
+                // оставляем возможность обновить страницу, чтобы не было полной блокировки
+                return true;
+            }
+            // Отменяем любые случайные действия кроме обновления и девтулзов? не мешаем
+            event.preventDefault ? event.preventDefault() : null;
+            return false;
+        });
+
+        // то же для кликов мыши по "фону" чтобы ничего не происходило, 
+        // но условие про "нажми любую клавишу" относится только к клавиатуре, но защитим и клики
+        document.body.addEventListener('click', (e) => {
+            // блокируем изменение страницы (только эстетический миг на футере)
+            if (e.target.closest('.footer')) {
+                // просто визуальный отклик без действий
+                const foot = document.querySelector('.footer');
+                if (foot) foot.style.backgroundColor = 'rgba(255, 0, 85, 0.2)';
+                setTimeout(() => { if (foot) foot.style.backgroundColor = ''; }, 150);
+            }
+            e.stopPropagation();
+        });
+
+        // дополнительная чистота: чтобы страница не имела выделения ссылок, контекстного меню по месседжу
+        window.addEventListener('contextmenu', (e) => e.preventDefault());
+        
+        // Убедимся, что плавающие гличи не накапливаются бесконечно, подчищаем с интервалом
+        setInterval(() => {
+            const allPixels = document.querySelectorAll('.glitch-pixel');
+            if (allPixels.length > 70) {
+                for (let i = 0; i < 20; i++) {
+                    if (allPixels[i] && allPixels[i].remove) allPixels[i].remove();
+                }
+            }
+        }, 15000);
+        
+        // лёгкая пульсация "ошбок" на футере по таймеру (атмосферно)
+        setInterval(() => {
+            const footer = document.querySelector('.footer');
+            if (footer && Math.random() > 0.8) {
+                footer.style.borderColor = '#ff3366';
+                footer.style.boxShadow = '0 0 6px #ff004c';
+                setTimeout(() => {
+                    if (footer) footer.style.borderColor = 'rgba(255, 0, 100, 0.3)';
+                    if (footer) footer.style.boxShadow = '';
+                }, 250);
+            }
+        }, 3500);
+        
+        // Приведение сетки для мобил: фикс возможного скролла
+        document.body.style.overflowX = 'hidden';
+    </script>
+</body>
+</html>
